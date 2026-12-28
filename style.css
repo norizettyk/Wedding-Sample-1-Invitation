@@ -424,115 +424,39 @@ body {
 
 
 /* =====================================================
-   FRAME 5 - DRESS CODE ANIMATION
+   FRAME 5 - DRESS CODE
 ===================================================== */
 
 .dresscode-frame {
-    position: relative;
-
-    background-image: url("images/dresscodeBG.png");
+    background-image: url("images/dresscode BG CLOSE.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
     cursor: pointer;
-    isolation: isolate;
+
+    transition: background-image 0.3s ease;
 }
 
-/* All animation images */
-.dresscode-layer {
-    position: absolute;
+/* OPEN DRESS CODE */
 
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-
-    pointer-events: none;
-
-    transition:
-        transform 1s ease,
-        opacity 0.8s ease;
+.dresscode-frame.open {
+    background-image: url("images/dresscode BG OPEN 2.png");
 }
 
-/* Layer order */
-.curtain-left {
-    z-index: 5;
-    opacity: 1;
-    transform: translateX(-7%);
-   object-fit: cover;
-}
-
-.curtain-right {
-    z-index: 5;
-    opacity: 1;
-    transform: translateX(7%);
-   object-fit: cover;
-}
-
-.wardrobe-close {
-    z-index: 3;
-    opacity: 1;
-}
-
-.wardrobe-open {
-    z-index: 6;
-    opacity: 0;
-}
-
-.dresscode-info {
-    z-index: 7;
-    opacity: 0;
-    transform: scale(0.75);
-}
-
-/* =====================================
-   ANIMATION STARTS AFTER FIRST TAP
-===================================== */
-
-/* Curtains move apart */
-.dresscode-frame.animate .curtain-left {
-    transform: translateX(-28%);
-}
-
-.dresscode-frame.animate .curtain-right {
-    transform: translateX(28%);
-}
-
-/* Wardrobe changes after curtains */
-.dresscode-frame.animate .wardrobe-close {
-    opacity: 0;
-    transition-delay: 1s;
-}
-
-.dresscode-frame.animate .wardrobe-open {
-    opacity: 1;
-    transition-delay: 1s;
-}
-
-/* Dress code appears after wardrobe opens */
-.dresscode-frame.animate .dresscode-info {
-    opacity: 1;
-    transform: scale(1);
-
-    transition-delay: 1.5s;
-}
 
 
 
 /* =========================================================
    FRAME 6
    BUTTONS
-========================================================= 
+========================================================= */
 
 .buttons-frame {
 
     background: #fffbf4;
 
-}*/
+}
 
 
 /* =========================================================
@@ -1891,194 +1815,3 @@ body.at-page-bottom .buttons-frame .button-group {
 }
 
 
-/* =========================================================
-   PUBLIC WEDDING WISHES
-========================================================= */
-
-.wishes-frame {
-    min-height: 70svh;
-    padding: 56px 22px;
-    background: #fff9f0;
-    color: #52634d;
-}
-
-.wishes-content {
-    width: 100%;
-    max-width: 460px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.wishes-eyebrow {
-    margin-bottom: 10px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.wishes-content h2 {
-    margin-bottom: 12px;
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(25px, 7vw, 34px);
-    font-weight: 500;
-}
-
-.wishes-intro {
-    margin: 0 auto 24px;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* =========================================================
-   WISHES LIST
-========================================================= */
-
-.wishes-list {
-    display: grid;
-    gap: 14px;
-    text-align: left;
-}
-
-/* Loading message */
-
-.wishes-loading {
-    text-align: center;
-    font-size: 14px;
-    opacity: .8;
-}
-
-/* Individual wish card */
-
-.wish-card {
-    padding: 18px 20px;
-    border: 1px solid rgba(82, 99, 77, .18);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .78);
-    box-shadow: 0 5px 18px rgba(60, 50, 30, .05);
-}
-
-/* Guest's message */
-
-.wish-message {
-    margin: 0 0 12px;
-    color: #514d43;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-/* Guest's name */
-
-.wish-author {
-    margin: 0;
-    color: #64785e;
-    font-size: 12px;
-    font-weight: 500;
-    text-align: right;
-}
-
-/* =========================================================
-   RSVP SUBMISSION FEEDBACK
-========================================================= */
-
-.rsvp-status {
-    min-height: 1.4em;
-    margin-top: 12px;
-    color: #52634d;
-    font-size: 13px;
-    text-align: center;
-}
-
-/* Disable button while submitting */
-
-.submit-btn:disabled {
-    opacity: .65;
-    cursor: wait;
-}
-/* =========================================================
-   FRAME 6 REMOVAL — BOTTOM NAVIGATION
-========================================================= */
-
-.bottom-nav {
-    position: relative;
-    width: 100%;
-    min-height: 0;
-    height: 0;
-    padding: 0;
-    margin: 0;
-}
-
-.bottom-nav .button-group {
-    position: fixed;
-    left: 50%;
-    bottom: max(20px, env(safe-area-inset-bottom));
-    width: min(100% - 24px, 500px);
-
-    display: flex !important;
-    flex-direction: row;
-    flex-wrap: nowrap !important;
-    justify-content: center;
-    align-items: center;
-    gap: 0 !important;
-    padding: 0 !important;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transform: translate(-50%, 20px);
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        visibility 0.3s ease;
-
-    z-index: 100;
-}
-
-body.at-page-bottom .bottom-nav .button-group {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translate(-50%, 0);
-}
-
-.bottom-nav .button-group .cssbuttons-io {
-    flex: 1 1 0 !important;
-    width: 25% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    box-sizing: border-box !important;
-}
-
-.bottom-nav .button-group .cssbuttons-io + .cssbuttons-io {
-    border-left: 1px solid rgba(255, 255, 255, 0.65) !important;
-}
-/* BACKGROUND MUSIC BUTTON */
-.music-toggle {
-    position: fixed;
-    right: 16px;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    width: 44px;
-    height: 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-
-    font-size: 20px;
-    cursor: pointer;
-    z-index: 9999;
-
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
-    -webkit-tap-highlight-color: transparent;
-}
-
-.music-toggle:active {
-    transform: scale(0.92);
-}

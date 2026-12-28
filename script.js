@@ -121,54 +121,29 @@ invitationImages.forEach((image) => {
 
 
 /* =====================================================
-   FRAME 5 - DRESS CODE ANIMATION
+   DRESS CODE - OPEN / CLOSE
 ===================================================== */
 
-const dresscodeFrame =
-    document.getElementById("dresscodeFrame");
+const dresscodeFrame = document.getElementById("dresscodeFrame");
 
 if (dresscodeFrame) {
 
-    let dresscodeAnimationPlayed = false;
-
-    function playDresscodeAnimation() {
-
-        // Only play once
-        if (dresscodeAnimationPlayed) return;
-
-        dresscodeAnimationPlayed = true;
-
-        // Start the complete animation
-        dresscodeFrame.classList.add("animate");
-
+    function toggleDresscode() {
+        dresscodeFrame.classList.toggle("open");
     }
 
-    // Tap anywhere inside Frame 5
-    dresscodeFrame.addEventListener(
-        "click",
-        playDresscodeAnimation
-    );
+    // Open or close when tapped
+    dresscodeFrame.addEventListener("click", toggleDresscode);
 
-    // Keyboard accessibility
-    dresscodeFrame.addEventListener(
-        "keydown",
-        (event) => {
-
-            if (
-                event.key === "Enter" ||
-                event.key === " "
-            ) {
-
-                event.preventDefault();
-                playDresscodeAnimation();
-
-            }
-
+    // Also support keyboard interaction
+    dresscodeFrame.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleDresscode();
         }
-    );
+    });
 
 }
-
 
 
 /* =========================================================
@@ -440,155 +415,155 @@ function closePopup() {
 
 
 /* =========================================================
-   SUPABASE CONNECTION
+   RSVP SUBMIT
 ========================================================= */
 
-const SUPABASE_URL = "https://eihygopwcsnlvjabdlmr.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_e5YlvIOzfAOuKGMOjtG1ew_AJmCy_4P";
+const submitBtn =
+    document.querySelector(
+        ".submit-btn"
+    );
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-
-/* =========================================================
-   PUBLIC WISHES
-========================================================= */
-
-async function loadPublicWishes() {
-    const list = document.getElementById("wishesList");
-    if (!list) return;
-
-    const { data, error } = await supabaseClient
-        .from("public_wishes")
-        .select("display_name, wish, created_at")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
-    if (error) {
-        console.error("Could not load wishes:", error);
-        list.textContent = "Wishes will appear here soon. Please check back later.";
-        return;
-    }
-
-    list.replaceChildren();
-    if (!data || data.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "wishes-loading";
-        empty.textContent = "Be the first to leave a wish for the couple.";
-        list.appendChild(empty);
-        return;
-    }
-
-    data.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "wish-card";
-
-        const message = document.createElement("p");
-        message.className = "wish-message";
-        message.textContent = item.wish;
-
-        const author = document.createElement("p");
-        author.className = "wish-author";
-        author.textContent = `With love, ${item.display_name}`;
-
-        card.append(message, author);
-        list.appendChild(card);
-    });
-}
-
-loadPublicWishes();
-
-
-/* =========================================================
-   RSVP SUBMIT TO SUPABASE
-========================================================= */
-
-const submitBtn = document.querySelector(".submit-btn");
 
 if (submitBtn) {
-    submitBtn.addEventListener("click", async () => {
-        const nameInput = document.getElementById("nameInput");
-        const attendeesInput = document.getElementById("attendeesInput");
-        const wishBox = document.getElementById("wishBox");
-        const status = document.getElementById("rsvpStatus");
 
-        const name = nameInput.value.trim();
-        const attendees = Number.parseInt(attendeesInput.value, 10);
-        const wish = wishBox.value.trim();
-        const attendance = document.querySelector('input[name="attend"]:checked');
+    submitBtn.addEventListener(
+        "click",
+        () => {
 
-        // Validate name
-        if (!name) {
-            status.textContent = "Please enter your name.";
-            nameInput.focus();
-            return;
-        }
 
-        // Validate attendance
-        if (!attendance) {
-            status.textContent = "Please select your attendance.";
-            return;
-        }
+            /* -----------------------------------------
+               Get form values
+            ----------------------------------------- */
 
-        // Validate number of guests
-        if (!Number.isInteger(attendees) || attendees < 1 || attendees > 20) {
-            status.textContent = "Please enter between 1 and 20 guests.";
-            attendeesInput.focus();
-            return;
-        }
+            const name =
+                document.getElementById(
+                    "nameInput"
+                ).value.trim();
 
-        // Validate wish
-        if (wish.length > 500) {
-            status.textContent = "Please keep your wish under 500 characters.";
-            wishBox.focus();
-            return;
-        }
 
-        submitBtn.disabled = true;
-        status.textContent = "Sending your RSVP with love...";
+            const attendees =
+                document.getElementById(
+                    "attendeesInput"
+                ).value;
 
-        try {
-            const { error } = await supabaseClient.rpc(
-                "submit_wedding_rsvp",
-                {
-                    p_name: name,
-                    p_attendance: attendance.value,
-                    p_attendees: attendees,
-                    p_wish: wish
-                }
+
+            const wish =
+                document.getElementById(
+                    "wishBox"
+                ).value.trim();
+
+
+            /* -----------------------------------------
+               Get attendance selection
+            ----------------------------------------- */
+
+            const attendance =
+                document.querySelector(
+                    'input[name="attend"]:checked'
+                );
+
+
+            /* -----------------------------------------
+               Console output
+            ----------------------------------------- */
+
+            console.log(
+                "Name:",
+                name
             );
 
-            if (error) {
-                throw error;
+
+            console.log(
+                "Attendance:",
+                attendance
+                    ? attendance.value
+                    : "Not selected"
+            );
+
+
+            console.log(
+                "Attendees:",
+                attendees
+            );
+
+
+            console.log(
+                "Wish:",
+                wish
+            );
+
+
+            /* -----------------------------------------
+               Thank user
+            ----------------------------------------- */
+
+            alert(
+                "Thank you for your RSVP 💕"
+            );
+
+
+            /* -----------------------------------------
+               Clear form
+            ----------------------------------------- */
+
+            const nameInput =
+                document.getElementById(
+                    "nameInput"
+                );
+
+
+            const attendeesInput =
+                document.getElementById(
+                    "attendeesInput"
+                );
+
+
+            const wishBox =
+                document.getElementById(
+                    "wishBox"
+                );
+
+
+            if (nameInput) {
+
+                nameInput.value = "";
+
             }
 
-            // RSVP successfully saved
-            status.textContent = "Thank you! Your RSVP has been received. 💕";
 
-            // Clear the form
-            nameInput.value = "";
-            attendeesInput.value = "1";
-            wishBox.value = "";
-            wishBox.style.height = "auto";
+            if (attendeesInput) {
 
-            document.querySelectorAll('input[name="attend"]').forEach(radio => {
-                radio.checked = false;
-            });
+                attendeesInput.value = "";
 
-            // Refresh public wishes
-            await loadPublicWishes();
+            }
 
-            // CLOSE RSVP POPUP AFTER SUCCESSFUL SUBMISSION
-            closePopup();
 
-        } catch (error) {
-            console.error("RSVP submission failed:", error);
-            status.textContent = "Sorry, we couldn't save your RSVP. Please try again.";
-        } finally {
-            submitBtn.disabled = false;
+            if (wishBox) {
+
+                wishBox.value = "";
+
+            }
+
+
+            /* -----------------------------------------
+               Clear radio buttons
+            ----------------------------------------- */
+
+            document
+                .querySelectorAll(
+                    'input[name="attend"]'
+                )
+                .forEach(
+                    radio => {
+
+                        radio.checked = false;
+
+                    }
+                );
+
         }
-    });
+    );
+
 }
 
 
@@ -702,79 +677,5 @@ document.addEventListener("keydown", function (event) {
         });
     }
 });
-
-// =====================================
-// BACKGROUND WEDDING MUSIC
-// =====================================
-
-(() => {
-    const music = document.getElementById("backgroundMusic");
-    const toggle = document.getElementById("musicToggle");
-    const icon = document.getElementById("musicIcon");
-
-    if (!music || !toggle || !icon) return;
-
-    let musicEnabled = true;
-
-    function updateMusicButton() {
-        if (music.paused) {
-            icon.textContent = "🔇";
-            toggle.setAttribute("aria-label", "Play background music");
-            toggle.setAttribute("aria-pressed", "false");
-        } else {
-            icon.textContent = "🔊";
-            toggle.setAttribute("aria-label", "Pause background music");
-            toggle.setAttribute("aria-pressed", "true");
-        }
-    }
-
-  async function playMusic() {
-    if (!musicEnabled) return;
-
-    try {
-        await music.play();
-        updateMusicButton();
-    } catch (error) {
-        updateMusicButton();
-    }
-}
-
-    // Attempt autoplay when the invitation opens
-    playMusic();
-
-    // Start music after the visitor's first interaction if autoplay is blocked
-    function startAfterInteraction() {
-        if (musicEnabled && music.paused) {
-            playMusic();
-        }
-
-        if (!music.paused) {
-            document.removeEventListener("pointerdown", startAfterInteraction);
-            document.removeEventListener("click", startAfterInteraction);
-        }
-    }
-
-    document.addEventListener("pointerdown", startAfterInteraction);
-    document.addEventListener("click", startAfterInteraction);
-
-    // Speaker button toggles music
-    toggle.addEventListener("click", async (event) => {
-        event.stopPropagation();
-
-        if (music.paused) {
-            musicEnabled = true;
-            await playMusic();
-        } else {
-            musicEnabled = false;
-            music.pause();
-            updateMusicButton();
-        }
-    });
-
-    music.addEventListener("play", updateMusicButton);
-    music.addEventListener("pause", updateMusicButton);
-
-    updateMusicButton();
-})();
 
 
